@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan Soal UKRG Matematika SMA</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0d1b2a;
+            --navy2: #1b2a3b;
+            --blue: #1a5276;
+            --accent: #e8a838;
+            --accent2: #f0c060;
+            --cream: #faf6ef;
+            --green: #1e8449;
+            --green-light: #d5f5e3;
+            --red: #c0392b;
+            --red-light: #fadbd8;
+            --gray: #7f8c8d;
+            --border: rgba(255, 255, 255, 0.08);
+            --card-bg: rgba(255, 255, 255, 0.04);
+            --radius: 14px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: var(--navy);
+            color: #e8e4dc;
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 400;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ── Background decoration ── */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 60% 40% at 80% 10%, rgba(26, 82, 118, 0.35) 0%, transparent 70%),
+                radial-gradient(ellipse 50% 50% at 10% 90%, rgba(232, 168, 56, 0.12) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.015'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ── Layout ── */
+        #app {
+            position: relative;
+            z-index: 1;
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 4rem;
+        }
+
+        /* ── SCREEN: Start ── */
+        #screen-start {
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 2.5rem;
+        }
+
+        .brand-dot {
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+                transform: scale(1)
+            }
+
+            50% {
+                opacity: .5;
+                transform: scale(1.4)
+            }
+        }
+
+        .brand-text {
+            font-family: 'DM Mono', monospace;
+            font-size: 11px;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent);
+            opacity: 0.9;
+        }
+
+        .hero-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.4rem, 6vw, 3.8rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: #fff;
+            margin-bottom: 0.6rem;
+        }
+
+        .hero-title span {
+            color: var(--accent);
+        }
+
+        .hero-sub {
+            font-size: 1rem;
+            color: #a0b0c0;
+            font-weight: 300;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+        }
+
+        .meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 2.5rem;
+        }
+
+        .meta-chip {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 999px;
+            padding: 6px 14px;
+            font-size: 13px;
+            color: #c0d0e0;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-chip svg {
+            opacity: 0.6;
+        }
+
+        .tabs-preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin-bottom: 2.5rem;
+        }
+
+        .tab-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 14px 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+        }
+
+        .tab-card:nth-child(1)::before {
+            background: #5dade2;
+        }
+
+        .tab-card:nth-child(2)::before {
+            background: #58d68d;
+        }
+
+        .tab-card:nth-child(3)::before {
+            background: #bb8fce;
+        }
+
+        .tab-card:nth-child(4)::before {
+            background: #f0b27a;
+        }
+
+        .tab-card:nth-child(5)::before {
+            background: var(--accent);
+        }
+
+        .tab-card-num {
+            font-size: 11px;
+            color: var(--gray);
+            margin-bottom: 4px;
+            font-family: 'DM Mono', monospace;
+        }
+
+        .tab-card-title {
+            font-size: 13px;
+            font-weight: 500;
+            color: #d0dde8;
+            line-height: 1.3;
+        }
+
+        .tab-card-count {
+            font-size: 11px;
+            color: var(--accent);
+            margin-top: 6px;
+            font-weight: 600;
+        }
+
+        .btn-start {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--accent);
+            color: var(--navy);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 15px;
+            font-weight: 600;
+            border: none;
+            border-radius: 999px;
+            padding: 14px 32px;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-start:hover {
+            background: var(--accent2);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(232, 168, 56, 0.3);
+        }
+
+        .btn-start svg {
+            transition: transform 0.2s;
+        }
+
+        .btn-start:hover svg {
+            transform: translateX(4px);
+        }
+
+        /* ── SCREEN: Quiz ── */
+        #screen-quiz {
+            display: none;
+            animation: fadeUp 0.5s ease both;
+        }
+
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .quiz-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .q-counter {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .q-counter span {
+            font-size: 1rem;
+            color: var(--gray);
+            font-family: 'DM Sans', sans-serif;
+            font-weight: 300;
+        }
+
+        .progress-bar-wrap {
+            flex: 1;
+            min-width: 200px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--blue), var(--accent));
+            border-radius: 2px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .q-skip-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 999px;
+            padding: 6px 16px;
+            color: var(--gray);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .q-skip-btn:hover {
+            border-color: rgba(255, 255, 255, 0.3);
+            color: #ccc;
+        }
+
+        /* Kisi badge */
+        .kisi-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(26, 82, 118, 0.3);
+            border: 1px solid rgba(26, 82, 118, 0.5);
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 11px;
+            font-family: 'DM Mono', monospace;
+            color: #7fb8e0;
+            margin-bottom: 10px;
+            letter-spacing: 0.05em;
+        }
+
+        /* Question card */
+        .q-card {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .q-topic {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .q-text {
+            font-size: 15px;
+            line-height: 1.7;
+            color: #e8e4dc;
+            font-weight: 400;
+        }
+
+        .q-note {
+            margin-top: 10px;
+            font-size: 12.5px;
+            color: #7090a0;
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        /* Options */
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-bottom: 1.2rem;
+        }
+
+        .option-btn {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1.5px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            width: 100%;
+            color: #d0d8e0;
+            font-size: 14px;
+            line-height: 1.5;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            background: rgba(26, 82, 118, 0.25);
+            border-color: rgba(26, 82, 118, 0.6);
+            color: #fff;
+            transform: translateX(4px);
+        }
+
+        .option-label {
+            flex-shrink: 0;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--accent);
+            transition: all 0.2s;
+        }
+
+        .option-btn:hover:not(:disabled) .option-label {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .option-btn.selected {
+            background: rgba(26, 82, 118, 0.3);
+            border-color: var(--blue);
+            color: #fff;
+        }
+
+        .option-btn.selected .option-label {
+            background: var(--blue);
+            color: #fff;
+        }
+
+        .option-btn.correct {
+            background: rgba(30, 132, 73, 0.2);
+            border-color: var(--green);
+            color: #aef0c0;
+        }
+
+        .option-btn.correct .option-label {
+            background: var(--green);
+            color: #fff;
+        }
+
+        .option-btn.wrong {
+            background: rgba(192, 57, 43, 0.2);
+            border-color: var(--red);
+            color: #f0a0a0;
+        }
+
+        .option-btn.wrong .option-label {
+            background: var(--red);
+            color: #fff;
+        }
+
+        .option-btn:disabled {
+            cursor: default;
+        }
+
+        /* Feedback box */
+        .feedback-box {
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            margin-bottom: 1.2rem;
+            font-size: 13.5px;
+            line-height: 1.6;
+            display: none;
+            animation: slideDown 0.3s ease both;
+        }
+
+        .feedback-box.show {
+            display: block;
+        }
+
+        .feedback-box.correct-fb {
+            background: rgba(30, 132, 73, 0.15);
+            border: 1px solid rgba(30, 132, 73, 0.4);
+            color: #90e0a8;
+        }
+
+        .feedback-box.wrong-fb {
+            background: rgba(192, 57, 43, 0.15);
+            border: 1px solid rgba(192, 57, 43, 0.4);
+            color: #f0a0a0;
+        }
+
+        .fb-title {
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 14px;
+        }
+
+        .fb-pembahasan {
+            color: #c8d8e8;
+            font-size: 13px;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            line-height: 1.65;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-8px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* ── Soal Navigator ── */
+        .soal-nav-wrap {
+            margin-bottom: 1.2rem;
+        }
+
+        .soal-nav-toggle {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 8px 14px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #90a8c0;
+            font-family: 'DM Sans', sans-serif;
+            transition: all 0.2s;
+            width: 100%;
+            justify-content: space-between;
+        }
+
+        .soal-nav-toggle:hover {
+            background: rgba(255, 255, 255, 0.07);
+            color: #c0d8e8;
+        }
+
+        .soal-nav-toggle-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .soal-nav-legend {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 11px;
+        }
+
+        .legend-dot-sm {
+            width: 8px;
+            height: 8px;
+            border-radius: 3px;
+            flex-shrink: 0;
+        }
+
+        .nav-chevron {
+            transition: transform 0.25s;
+            flex-shrink: 0;
+        }
+
+        .nav-chevron.open {
+            transform: rotate(180deg);
+        }
+
+        .soal-nav-grid-wrap {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .soal-nav-grid-wrap.open {
+            max-height: 300px;
+        }
+
+        .soal-nav-grid {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 6px;
+            padding: 12px 0 4px;
+        }
+
+        .soal-btn {
+            aspect-ratio: 1;
+            border-radius: 8px;
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            background: rgba(255, 255, 255, 0.04);
+            color: #90a8c0;
+            font-size: 12px;
+            font-family: 'DM Mono', monospace;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .soal-btn:hover {
+            background: rgba(26, 82, 118, 0.3);
+            border-color: rgba(26, 82, 118, 0.6);
+            color: #fff;
+        }
+
+        .soal-btn.current {
+            background: var(--blue);
+            border-color: var(--blue);
+            color: #fff;
+            box-shadow: 0 0 0 2px rgba(26, 82, 118, 0.4);
+        }
+
+        .soal-btn.answered-correct {
+            background: rgba(30, 132, 73, 0.25);
+            border-color: var(--green);
+            color: #7de0a0;
+        }
+
+        .soal-btn.answered-wrong {
+            background: rgba(192, 57, 43, 0.25);
+            border-color: var(--red);
+            color: #f0a0a0;
+        }
+
+        .soal-btn.answered-unsub {
+            background: rgba(232, 168, 56, 0.15);
+            border-color: rgba(232, 168, 56, 0.5);
+            color: var(--accent);
+        }
+
+        /* Nav buttons */
+        .q-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border-radius: 999px;
+            padding: 11px 24px;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-submit {
+            background: var(--accent);
+            color: var(--navy);
+            border: none;
+        }
+
+        .btn-submit:hover {
+            background: var(--accent2);
+            transform: translateY(-1px);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-next {
+            background: var(--blue);
+            color: #fff;
+            border: none;
+        }
+
+        .btn-next:hover {
+            background: #236fa8;
+            transform: translateY(-1px);
+        }
+
+        .btn-next:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .btn-prev {
+            background: transparent;
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            color: #a0b0c0;
+        }
+
+        .btn-prev:hover {
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #ccc;
+        }
+
+        /* ── SCREEN: Result ── */
+        #screen-result {
+            display: none;
+            animation: fadeUp 0.6s ease both;
+        }
+
+        .result-hero {
+            text-align: center;
+            padding: 2.5rem 0 2rem;
+        }
+
+        .score-ring {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            margin: 0 auto 1.5rem;
+        }
+
+        .score-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .score-ring-bg {
+            fill: none;
+            stroke: rgba(255, 255, 255, 0.08);
+            stroke-width: 10;
+        }
+
+        .score-ring-fill {
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+            stroke-dasharray: 440;
+            stroke-dashoffset: 440;
+            transition: stroke-dashoffset 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .score-center {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .score-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 900;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        .grade-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+        }
+
+        .result-sub {
+            font-size: 14px;
+            color: #7090a0;
+            margin-bottom: 2rem;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .stat-num.green {
+            color: #58d68d;
+        }
+
+        .stat-num.red {
+            color: #e74c3c;
+        }
+
+        .stat-desc {
+            font-size: 12px;
+            color: var(--gray);
+            margin-top: 2px;
+        }
+
+        /* Review accordion */
+        .review-section {
+            margin-top: 2rem;
+        }
+
+        .review-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 1rem;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        }
+
+        .review-item {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            margin-bottom: 8px;
+            overflow: hidden;
+            transition: border-color 0.2s;
+        }
+
+        .review-item.RI-correct {
+            border-left: 3px solid var(--green);
+        }
+
+        .review-item.RI-wrong {
+            border-left: 3px solid var(--red);
+        }
+
+        .review-item-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 18px;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .ri-status {
+            flex-shrink: 0;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .ri-status.ok {
+            background: var(--green);
+        }
+
+        .ri-status.no {
+            background: var(--red);
+        }
+
+        .ri-num {
+            font-family: 'DM Mono', monospace;
+            font-size: 12px;
+            color: var(--gray);
+            flex-shrink: 0;
+        }
+
+        .ri-title {
+            flex: 1;
+            font-size: 13.5px;
+            color: #d0dce8;
+            font-weight: 500;
+        }
+
+        .ri-chevron {
+            transition: transform 0.25s;
+            color: var(--gray);
+            flex-shrink: 0;
+        }
+
+        .review-item-header.open .ri-chevron {
+            transform: rotate(180deg);
+        }
+
+        .review-item-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .review-item-body.open {
+            max-height: 600px;
+        }
+
+        .review-body-inner {
+            padding: 0 18px 16px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .ri-q-text {
+            font-size: 13px;
+            color: #b0c0d0;
+            line-height: 1.6;
+            margin: 10px 0 8px;
+        }
+
+        .ri-answer-row {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            font-size: 12.5px;
+            margin-bottom: 8px;
+        }
+
+        .ri-your {
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        .ri-your.ok {
+            background: rgba(30, 132, 73, 0.2);
+            color: #90e0a8;
+        }
+
+        .ri-your.no {
+            background: rgba(192, 57, 43, 0.2);
+            color: #f0a0a0;
+        }
+
+        .ri-correct-ans {
+            padding: 4px 10px;
+            border-radius: 6px;
+            background: rgba(26, 82, 118, 0.3);
+            color: #7fb8e0;
+        }
+
+        .ri-pembahasan {
+            font-size: 12.5px;
+            color: #7090a0;
+            line-height: 1.6;
+            font-style: italic;
+        }
+
+        /* Result buttons */
+        .result-actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .btn-retry {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--accent);
+            color: var(--navy);
+            border: none;
+            border-radius: 999px;
+            padding: 12px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .btn-retry:hover {
+            background: var(--accent2);
+            transform: translateY(-2px);
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px)
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="app">
+
+        <!-- SCREEN START -->
+        <div id="screen-start">
+            <div class="brand">
+                <div class="brand-dot"></div>
+                <span class="brand-text">Coaching UKRG · Matematika SMA · 2026/2027</span>
+            </div>
+
+            <h1 class="hero-title">Latihan Soal<br><span>UKRG Matematika</span></h1>
+            <p class="hero-sub">Uji pemahaman materi & kompetensi pedagogik.<br>20 soal HOTS sesuai kisi-kisi resmi — pilih jawaban, lihat nilai dan pembahasan.</p>
+
+            <div class="meta-strip">
+                <div class="meta-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+                    ±30 menit
+                </div>
+                <div class="meta-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M9 11l3 3L22 4" />
+                        <path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11" />
+                    </svg>
+                    20 Soal Pilihan Ganda
+                </div>
+                <div class="meta-chip">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" />
+                    </svg>
+                    Pembahasan Lengkap
+                </div>
+            </div>
+
+            <div class="tabs-preview">
+                <div class="tab-card">
+                    <div class="tab-card-num">Tab 1</div>
+                    <div class="tab-card-title">Aljabar & Fungsi</div>
+                    <div class="tab-card-count">4 soal</div>
+                </div>
+                <div class="tab-card">
+                    <div class="tab-card-num">Tab 2</div>
+                    <div class="tab-card-title">Geometri & Trigonometri</div>
+                    <div class="tab-card-count">5 soal</div>
+                </div>
+                <div class="tab-card">
+                    <div class="tab-card-num">Tab 3</div>
+                    <div class="tab-card-title">Kalkulus</div>
+                    <div class="tab-card-count">3 soal</div>
+                </div>
+                <div class="tab-card">
+                    <div class="tab-card-num">Tab 4</div>
+                    <div class="tab-card-title">Statistika & Logika</div>
+                    <div class="tab-card-count">3 soal</div>
+                </div>
+                <div class="tab-card">
+                    <div class="tab-card-num">Tab 5</div>
+                    <div class="tab-card-title">Kompetensi Pedagogik</div>
+                    <div class="tab-card-count">5 soal</div>
+                </div>
+            </div>
+
+            <button class="btn-start" onclick="startQuiz()">
+                Mulai Latihan
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- SCREEN QUIZ -->
+        <div id="screen-quiz">
+            <div class="quiz-header">
+                <div class="quiz-meta">
+                    <div class="q-counter"><span>Soal </span><span id="q-num">1</span><span> / 20</span></div>
+                </div>
+                <div class="progress-bar-wrap">
+                    <div class="progress-bar" id="progress-bar" style="width:5%"></div>
+                </div>
+            </div>
+
+            <!-- Soal Navigator -->
+            <div class="soal-nav-wrap">
+                <button class="soal-nav-toggle" onclick="toggleNav()">
+                    <div class="soal-nav-toggle-left">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="3" width="7" height="7" />
+                            <rect x="14" y="3" width="7" height="7" />
+                            <rect x="3" y="14" width="7" height="7" />
+                            <rect x="14" y="14" width="7" height="7" />
+                        </svg>
+                        <span>Navigasi Soal</span>
+                    </div>
+                    <div class="soal-nav-legend">
+                        <span style="display:flex;align-items:center;gap:4px"><span class="legend-dot-sm" style="background:rgba(30,132,73,0.4);border:1px solid #1e8449"></span>Benar</span>
+                        <span style="display:flex;align-items:center;gap:4px"><span class="legend-dot-sm" style="background:rgba(192,57,43,0.4);border:1px solid #c0392b"></span>Salah</span>
+                        <span style="display:flex;align-items:center;gap:4px"><span class="legend-dot-sm" style="background:rgba(232,168,56,0.2);border:1px solid rgba(232,168,56,0.5)"></span>Dipilih</span>
+                        <svg class="nav-chevron" id="nav-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                            <path d="M6 9l6 6 6-6" />
+                        </svg>
+                    </div>
+                </button>
+                <div class="soal-nav-grid-wrap" id="nav-grid-wrap">
+                    <div class="soal-nav-grid" id="soal-nav-grid"></div>
+                </div>
+            </div>
+
+            <div class="kisi-badge" id="kisi-badge">Kisi-kisi No. 1</div>
+
+            <div class="q-card">
+                <div class="q-topic" id="q-topic"></div>
+                <div class="q-text" id="q-text"></div>
+                <div class="q-note" id="q-note"></div>
+            </div>
+
+            <div class="options" id="options-container"></div>
+
+            <div class="feedback-box" id="feedback-box">
+                <div class="fb-title" id="fb-title"></div>
+                <div id="fb-text"></div>
+                <div class="fb-pembahasan" id="fb-pembahasan"></div>
+            </div>
+
+            <div class="q-nav">
+                <button class="btn-nav btn-prev" id="btn-prev" onclick="prevQ()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M19 12H5M12 19l-7-7 7-7" />
+                    </svg>
+                    Kembali
+                </button>
+                <button class="btn-nav btn-submit" id="btn-submit" onclick="submitAnswer()" disabled>
+                    Konfirmasi Jawaban
+                </button>
+                <button class="btn-nav btn-next" id="btn-next" onclick="nextQ()" disabled>
+                    <span id="btn-next-text">Soal Berikutnya</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- SCREEN RESULT -->
+        <div id="screen-result">
+            <div class="result-hero">
+                <div class="score-ring">
+                    <svg width="160" height="160" viewBox="0 0 160 160">
+                        <circle class="score-ring-bg" cx="80" cy="80" r="70" />
+                        <circle class="score-ring-fill" id="ring-fill" cx="80" cy="80" r="70" />
+                    </svg>
+                    <div class="score-center">
+                        <div class="score-num" id="score-display">0</div>
+                        <div class="score-label">Nilai</div>
+                    </div>
+                </div>
+                <div class="grade-text" id="grade-text"></div>
+                <div class="result-sub" id="result-sub"></div>
+                <div class="stat-row">
+                    <div class="stat-item">
+                        <div class="stat-num green" id="stat-correct">0</div>
+                        <div class="stat-desc">Benar</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num red" id="stat-wrong">0</div>
+                        <div class="stat-desc">Salah / Kosong</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num" style="color:var(--accent)" id="stat-pct">0%</div>
+                        <div class="stat-desc">Persentase</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="review-section">
+                <div class="review-title">📋 Review Jawaban</div>
+                <div id="review-list"></div>
+            </div>
+
+            <div class="result-actions">
+                <button class="btn-retry" onclick="restartQuiz()">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path d="M3 12a9 9 0 019-9 9.75 9.75 0 016.74 2.74L21 8" />
+                        <path d="M21 3v5h-5" />
+                        <path d="M21 12a9 9 0 01-9 9 9.75 9.75 0 01-6.74-2.74L3 16" />
+                    </svg>
+                    Ulangi Latihan
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const SOAL = [{
+                no: 1,
+                kisi: "Kisi-kisi No. 1 – Eksponen & Logaritma",
+                topik: "Tab 1 · Eksponen dan Logaritma",
+                subtopik: "Persamaan dan Fungsi Eksponensial",
+                teks: `[Urbanisasi Kota] Penduduk Kota P mengikuti fungsi P(t) = 120.000 × 2^(0,05t) dan kota industri Q mengikuti Q(t) = 15.000 × 2^(0,15t), dengan t dalam tahun. Setelah berapa tahunkah populasi kota Q menjadi persis 2 kali lipat populasi kota P?`,
+                opsi: ["A.  10 tahun", "B.  20 tahun", "C.  30 tahun", "D.  40 tahun", "E.  50 tahun"],
+                jawaban: "D",
+                pembahasan: "Q(t) = 2·P(t) → 15.000·2^(0,15t) = 2·120.000·2^(0,05t) → 2^(0,10t) = 16 → 0,10t = 4 → t = 40 tahun."
+            },
+            {
+                no: 2,
+                kisi: "Kisi-kisi No. 2 – Matematika Keuangan",
+                topik: "Tab 1 · Matematika Keuangan",
+                subtopik: "Anuitas dan Bunga Majemuk",
+                teks: `Sebuah pinjaman Rp50.000.000,00 dilunasi dengan anuitas bulanan Rp2.000.000,00. Suku bunga 1% per bulan. Sisa utang setelah pembayaran anuitas kedua adalah...`,
+                opsi: ["A.  Rp48.500.000,00", "B.  Rp47.000.000,00", "C.  Rp46.985.000,00", "D.  Rp46.000.000,00", "E.  Rp45.515.000,00"],
+                jawaban: "C",
+                pembahasan: "Cicilan 1: bunga = 1%×50jt = 500rb, angsuran pokok = 2jt−500rb = 1,5jt, sisa = 48,5jt. Cicilan 2: bunga = 1%×48,5jt = 485rb, angsuran pokok = 2jt−485rb = 1,515jt, sisa = 48,5jt−1,515jt = Rp46.985.000."
+            },
+            {
+                no: 3,
+                kisi: "Kisi-kisi No. 3 – Aturan Cosinus / Resultan Vektor",
+                topik: "Tab 2 · Trigonometri / Vektor",
+                subtopik: "Aturan Cosinus dan Resultan Vektor",
+                teks: `[Navigasi] Pesawat terbang lurus ke arah Timur sejauh 150 km. Pilot lalu memutar haluan menyimpang 60° ke arah Utara dari lintasan awal dan terbang sejauh 100 km. Berapa km perpindahan lurus pesawat dari titik awal keberangkatan?`,
+                opsi: ["A.  50√7 km", "B.  50√13 km", "C.  50√19 km", "D.  250 km", "E.  100√3 km"],
+                jawaban: "B",
+                pembahasan: "Sudut dalam segitiga = 180°−60° = 120°. Gunakan aturan cosinus: R² = 150² + 100² − 2(150)(100)·cos120° = 22500+10000+15000 = 32500. R = √32500 = 50√13 km."
+            },
+            {
+                no: 4,
+                kisi: "Kisi-kisi No. 4 – Sudut Elevasi & Depresi",
+                topik: "Tab 2 · Trigonometri",
+                subtopik: "Sudut Elevasi dan Depresi",
+                teks: `[Analisis Beruntun] Budi (tinggi mata 1,6 m) mengamati puncak tiang bendera. Sudut elevasi awal 30°. Setelah berjalan 10 m mendekati tiang, sudut elevasi menjadi 60°. Ketinggian tiang dari tanah adalah...`,
+                opsi: ["A.  5√3 m", "B.  10√3 m", "C.  (1,6 + 5√3) m", "D.  (1,6 + 10√3) m", "E.  11,6 m"],
+                jawaban: "C",
+                pembahasan: "Misalkan h = tinggi dari mata ke puncak, jarak awal ke kaki tiang = d. Persamaan: tan30° = h/d → h = d/√3, dan tan60° = h/(d−10) → h = (d−10)√3. Selesaikan: d/√3 = (d−10)√3 → d = 15. Maka h = 15/√3 = 5√3. Total tinggi tiang = 5√3 + 1,6 m."
+            },
+            {
+                no: 5,
+                kisi: "Kisi-kisi No. 5 – Perbandingan & Campuran",
+                topik: "Tab 1 · Aljabar / Aritmetika",
+                subtopik: "Perbandingan dan Campuran (Mixture Problems)",
+                teks: `[Kasus Laboratorium] Seorang asisten lab salah membuat 1000 ml larutan asam konsentrasi 10%. Berapa ml yang harus dibuang dan diganti dengan larutan konsentrasi 40% agar konsentrasi akhir menjadi 25%?`,
+                opsi: ["A.  250 ml", "B.  400 ml", "C.  500 ml", "D.  600 ml"],
+                jawaban: "C",
+                pembahasan: "Volume yang dibuang = x ml. Persamaan: 1000(0,10) − x(0,10) + x(0,40) = 1000(0,25) → 100 + 0,30x = 250 → 0,30x = 150 → x = 500 ml."
+            },
+            {
+                no: 6,
+                kisi: "Kisi-kisi No. 6 – Aplikasi Fungsi Komposisi",
+                topik: "Tab 1 · Fungsi Komposisi",
+                subtopik: "Aplikasi Fungsi Komposisi dan Fungsi Invers",
+                teks: `[Konversi Mata Uang] Turis menukar USD (x) ke IDR (z) melalui SGD (y). Kurs USD→SGD: y = 1,35x. Kurs SGD→IDR: z = 11.000y − 5.000. Jika menerima Rp14.845.000,00, berapa USD awal yang ditukarkan?`,
+                opsi: ["A.  900 USD", "B.  1.000 USD", "C.  1.100 USD", "D.  1.250 USD", "E.  1.350 USD"],
+                jawaban: "B",
+                pembahasan: "Balik dari hasil: z = 14.845.000 → y = (14.845.000 + 5.000)/11.000 = 14.850.000/11.000 = 1350 SGD. Lalu x = y/1,35 = 1350/1,35 = 1000 USD."
+            },
+            {
+                no: 7,
+                kisi: "Kisi-kisi No. 7 – Persamaan Lingkaran",
+                topik: "Tab 2 · Geometri Analitik",
+                subtopik: "Persamaan Lingkaran",
+                teks: `[Radar Pantai] Stasiun Alfa di koordinat (−8, 0) dan Bravo di (8, 0) dalam satuan km. Keduanya mengunci sinyal kapal tepat pada radius 10 km dari masing-masing stasiun. Koordinat kemungkinan posisi kapal adalah...`,
+                opsi: ["A.  (0, 6) atau (0, −6)", "B.  (0, 8) atau (0, −8)", "C.  (6, 0) atau (−6, 0)", "D.  (8, 6) atau (−8, −6)", "E.  (10, 0) saja"],
+                jawaban: "A",
+                pembahasan: "Persamaan lingkaran Alfa: (x+8)²+y²=100 dan Bravo: (x−8)²+y²=100. Kurangi kedua persamaan: 32x=0 → x=0. Substitusi ke persamaan Alfa: 64+y²=100 → y²=36 → y=±6. Posisi kapal: (0,6) atau (0,−6)."
+            },
+            {
+                no: 8,
+                kisi: "Kisi-kisi No. 8 – Regresi Linear & Koefisien Determinasi",
+                topik: "Tab 4 · Statistika Data Bivariat",
+                subtopik: "Regresi Linear & Koefisien Determinasi (R²)",
+                teks: `Data menunjukkan korelasi tinggi (r = 0,92) antara penjualan es krim per bulan dan angka serangan hiu di pantai. Pemerintah mengusulkan penutupan toko es krim untuk menghentikan serangan hiu. Konsep statistik yang gagal dipahami pemerintah adalah...`,
+                opsi: [
+                    "A.  R² bukan 0,92 melainkan 0,846 sehingga aturannya tidak valid",
+                    "B.  Variabel dependen seharusnya dijadikan variabel independen",
+                    "C.  Garis regresi pasti memiliki intersep nol di musim dingin",
+                    "D.  Korelasi tinggi diakibatkan lurking variable (cuaca panas), bukan berarti es krim menyebabkan serangan hiu",
+                    "E.  Korelasi 0,92 bermakna 92% penjualan es krim digunakan sebagai umpan hiu"
+                ],
+                jawaban: "D",
+                pembahasan: "Prinsip dasar: correlation does not imply causation. Cuaca panas adalah lurking variable yang secara bersamaan meningkatkan pembelian es krim (orang lebih sering ke pantai) dan risiko serangan hiu. Menutup toko es krim tidak akan mengurangi serangan hiu."
+            },
+            {
+                no: 9,
+                kisi: "Kisi-kisi No. 9 – Implikasi & Nilai Kebenaran",
+                topik: "Tab 4 · Logika Matematika",
+                subtopik: "Implikasi dan Nilai Kebenaran",
+                teks: `[Kontrak Asuransi] Klausul: "Jika nasabah didiagnosis penyakit kritis, maka asuransi akan mencairkan dana pertanggungan penuh." Fakta manakah yang SECARA LOGIS membuktikan klausul tersebut bernilai SALAH?`,
+                opsi: [
+                    "A.  Nasabah tidak didiagnosis kritis, asuransi menolak mencairkan dana",
+                    "B.  Nasabah didiagnosis kritis, asuransi menolak mencairkan dana penuh",
+                    "C.  Nasabah tidak didiagnosis kritis, asuransi mencairkan dana",
+                    "D.  Nasabah didiagnosis kritis, asuransi mencairkan dana penuh",
+                    "E.  Asuransi tidak mencairkan, sehingga nasabah tidak menderita penyakit kritis"
+                ],
+                jawaban: "B",
+                pembahasan: "Implikasi p→q bernilai SALAH hanya jika p BENAR dan q SALAH. Di sini: p = 'nasabah didiagnosis kritis' (BENAR) dan q = 'dana dicairkan' (SALAH, karena ditolak). Pilihan B adalah satu-satunya situasi yang membuat implikasi bernilai salah."
+            },
+            {
+                no: 10,
+                kisi: "Kisi-kisi No. 10 – Jarak Titik ke Bidang",
+                topik: "Tab 2 · Geometri Ruang (Dimensi Tiga)",
+                subtopik: "Jarak Titik ke Bidang",
+                teks: `Seekor semut merayap di permukaan luar kubus berusuk 10 cm dari titik A ke titik terjauh G. Jarak terpendek yang bisa ditempuh semut (hanya boleh merayap di permukaan) adalah...`,
+                opsi: ["A.  10√3 cm", "B.  10√5 cm", "C.  20 cm", "D.  10(√2+1) cm", "E.  30 cm"],
+                jawaban: "B",
+                pembahasan: "Bentangkan jaring-jaring kubus. Lintasan terpendek menjadi garis lurus dengan panjang √((10+10)² + 10²) = √(400+100) = √500 = 10√5 cm."
+            },
+            {
+                no: 11,
+                kisi: "Kisi-kisi No. 11 – Komposisi Transformasi",
+                topik: "Tab 2 · Transformasi Geometri",
+                subtopik: "Komposisi Transformasi",
+                teks: `Luas suatu bangun datar adalah 24 cm². Bangun ditransformasikan berturut-turut oleh M₁ = [[1,2],[3,4]] lalu M₂ = [[2,−1],[−1,3]]. Luas bangun setelah kedua transformasi adalah...`,
+                opsi: ["A.  120 cm²", "B.  144 cm²", "C.  240 cm²", "D.  360 cm²", "E.  480 cm²"],
+                jawaban: "C",
+                pembahasan: "Luas bayangan = |det(M₂)| × |det(M₁)| × Luas awal. det(M₁) = (1×4)−(2×3) = 4−6 = −2, |det(M₁)| = 2. det(M₂) = (2×3)−(−1×−1) = 6−1 = 5. Luas = 5 × 2 × 24 = 240 cm²."
+            },
+            {
+                no: 12,
+                kisi: "Kisi-kisi No. 12 – Kekontinuan Fungsi (Piecewise)",
+                topik: "Tab 3 · Limit dan Kekontinuan",
+                subtopik: "Kekontinuan Fungsi Piecewise",
+                teks: `Agar fungsi f(x) = { x²+a, x<−1 | x+b, −1≤x≤2 | 2x−3, x>2 } kontinu di semua bilangan real, maka nilai a dan b berturut-turut adalah...`,
+                opsi: ["A.  a=3, b=1", "B.  a=1, b=3", "C.  a=0, b=−1", "D.  a=−1, b=−3", "E.  a=−3, b=−1"],
+                jawaban: "E",
+                pembahasan: "Di x=2: lim kanan = 2(2)−3 = 1, lim kiri = 2+b → b = −1. Di x=−1: lim kiri = 1+a, lim kanan = −1+b = −1+(−1) = −2 → 1+a = −2 → a = −3. Jadi a=−3, b=−1."
+            },
+            {
+                no: 13,
+                kisi: "Kisi-kisi No. 13 – Nilai Ekstrim / Aplikasi Optimasi",
+                topik: "Tab 3 · Turunan (Kalkulus)",
+                subtopik: "Nilai Ekstrim dan Aplikasi Optimasi",
+                teks: `Selembar karton 12×12 cm dibuat menjadi kotak tanpa tutup dengan memotong bujursangkar identik di keempat pojok dan melipat sisinya. Volume kotak terbesar yang bisa dibentuk adalah...`,
+                opsi: ["A.  64 cm³", "B.  128 cm³", "C.  144 cm³", "D.  200 cm³", "E.  256 cm³"],
+                jawaban: "B",
+                pembahasan: "Misalkan sisi potongan = x cm. Volume: V(x) = x(12−2x)². V'(x) = (12−2x)² + x·2(12−2x)(−2) = (12−2x)[(12−2x)−4x] = (12−2x)(12−6x). V'(x)=0 → x=6 (tolak, V=0) atau x=2. V(2) = 2×(8)² = 2×64 = 128 cm³."
+            },
+            {
+                no: 14,
+                kisi: "Kisi-kisi No. 14 – Luas Daerah / Anulus",
+                topik: "Tab 3 · Integral / Geometri Analitik",
+                subtopik: "Luas Daerah Lingkaran (Anulus)",
+                teks: `Zona pancaran sinyal optimal router internet digambarkan sebagai daerah yang dibatasi oleh 16 ≤ x²+y² ≤ 64. Luas zona sinyal optimal tersebut adalah...`,
+                opsi: ["A.  16π satuan luas", "B.  32π satuan luas", "C.  48π satuan luas", "D.  64π satuan luas", "E.  80π satuan luas"],
+                jawaban: "C",
+                pembahasan: "Daerah ini adalah anulus (cincin) dengan r₁²=16 → r₁=4 dan r₂²=64 → r₂=8. Luas anulus = π(r₂²−r₁²) = π(64−16) = 48π satuan luas."
+            },
+            {
+                no: 15,
+                kisi: "Kisi-kisi No. 15 – Peluang Bersyarat / Teorema Bayes",
+                topik: "Tab 4 · Peluang",
+                subtopik: "Peluang Bersyarat dan Teorema Bayes",
+                teks: `[Diagnostik Medis] 1% populasi menderita penyakit langka. Tes memiliki sensitivitas 95% (positif jika sakit) dan False Positive 4% (orang sehat salah didiagnosis positif). Jika seseorang dites dan hasilnya POSITIF, peluang ia benar-benar sakit adalah...`,
+                opsi: ["A.  ≈ 95,0%", "B.  ≈ 19,3%", "C.  ≈ 1,0%", "D.  ≈ 50,0%", "E.  ≈ 4,0%"],
+                jawaban: "B",
+                pembahasan: "Teorema Bayes: P(Sakit|Positif) = P(Positif|Sakit)·P(Sakit) / P(Positif). P(Positif) = 0,95×0,01 + 0,04×0,99 = 0,0095 + 0,0396 = 0,0491. Hasil = 0,0095/0,0491 ≈ 19,3%. Ini menunjukkan betapa pentingnya prevalensi penyakit dalam interpretasi hasil tes."
+            },
+            {
+                no: 16,
+                kisi: "Kisi-kisi No. 16 – TPACK & Media Pembelajaran",
+                topik: "Tab 5 · Kompetensi Pedagogik",
+                subtopik: "TPACK dan Media Pembelajaran",
+                teks: `[Geometri Ruang] Siswa kesulitan memvisualisasikan sudut antara diagonal ruang AG dan bidang alas ABCD pada kubus. Media atau instruksi manakah yang PALING MENJAMIN pemahaman spasial yang benar?`,
+                opsi: [
+                    "A.  Menggambar proyeksi 2D di papan tulis dengan garis putus-putus",
+                    "B.  Menggunakan model kerangka kubus transparan, siswa menarik benang dari A ke G dan melihat bayangan benang di bidang alas",
+                    "C.  Menjelaskan sudut sebagai nilai sinus perbandingan sisi depan dan sisi miring",
+                    "D.  Memutar video animasi kubus berputar dari berbagai sudut pandang",
+                    "E.  Memberikan lembar kerja berisi rumus cepat jarak titik ke bidang"
+                ],
+                jawaban: "B",
+                pembahasan: "Prinsip TPACK: teknologi/media harus mendukung pemahaman konsep, bukan sekadar estetika. Model kerangka + benang adalah alat peraga manipulatif konkret (fase concrete learning) yang membantu siswa melihat langsung letak proyeksi ortogonal diagonal ruang ke bidang alas, sebelum bergerak ke pemahaman abstrak."
+            },
+            {
+                no: 17,
+                kisi: "Kisi-kisi No. 17 – Penanganan Miskonsepsi Siswa",
+                topik: "Tab 5 · Kompetensi Pedagogik",
+                subtopik: "Penanganan Miskonsepsi Siswa",
+                teks: `[Miskonsepsi Logaritma] Siswa bersikeras bahwa log(10+10) = log10 + log10 karena menganggap logaritma bekerja seperti perkalian distributif. Tindakan guru PALING EFEKTIF untuk meruntuhkan miskonsepsi ini secara fundamental adalah...`,
+                opsi: [
+                    "A.  Menjelaskan secara formal bahwa fungsi logaritma tidak memenuhi sifat linearitas",
+                    "B.  Memberikan 50 soal latihan tentang sifat perkalian log(ab) = loga + logb",
+                    "C.  Meminta siswa menghitung nilai log(20) dan membandingkan dengan hasil 1+1 menggunakan kalkulator",
+                    "D.  Mengarahkan siswa mengingat bahwa log(ab) = loga + logb sehingga yang ia tuliskan tidak berlaku",
+                    "E.  Menunjukkan grafik y = logx dan menjelaskan kurvanya cekung ke bawah"
+                ],
+                jawaban: "C",
+                pembahasan: "Strategi terbaik untuk mengatasi miskonsepsi adalah menciptakan disonansi kognitif. Siswa menghitung sendiri log(20) ≈ 1,301 lalu membandingkan dengan 1+1=2 — konflik nyata antara keyakinan dan fakta yang dialami langsung jauh lebih efektif dari penjelasan formal atau latihan soal biasa."
+            },
+            {
+                no: 18,
+                kisi: "Kisi-kisi No. 18 – Evaluasi Penalaran Matematis",
+                topik: "Tab 5 · Kompetensi Pedagogik",
+                subtopik: "Evaluasi Penalaran Matematis",
+                teks: `[Induksi Matematika] Siswa berhasil membuktikan langkah induksi (k → k+1) tetapi mengabaikan pembuktian langkah basis n=1. Penjelasan guru yang PALING TEPAT mengenai kesalahan fatal ini adalah...`,
+                opsi: [
+                    "A.  'Langkah basis bersifat opsional jika rumus sudah terlihat benar sejak awal'",
+                    "B.  'Tanpa langkah basis, rantai domino pembuktian tidak memiliki titik awal yang sah untuk bergerak'",
+                    "C.  'Langkah induksi sudah cukup kuat membuktikan kebenaran mutlak secara mandiri'",
+                    "D.  'Langkah basis dilakukan dengan menguji nilai terbesar dalam himpunan bilangan asli'",
+                    "E.  'Langkah basis penting agar pengerjaan terlihat lebih lengkap secara administratif'"
+                ],
+                jawaban: "B",
+                pembahasan: "Analogi domino: langkah induksi membuktikan 'jika domino ke-k jatuh, maka domino ke-(k+1) juga jatuh.' Tapi tanpa langkah basis (membuktikan domino pertama memang jatuh), seluruh rantai pembuktian tidak pernah bisa dimulai — valid secara formal, namun tidak ada yang memicu pergerakan awal."
+            },
+            {
+                no: 19,
+                kisi: "Kisi-kisi No. 19 – Strategi Pembelajaran",
+                topik: "Tab 5 · Kompetensi Pedagogik",
+                subtopik: "Strategi Pembelajaran",
+                teks: `[Model Pertumbuhan Bakteri] Guru ingin siswa menemukan model fungsi eksponen secara mandiri dari konteks 'koloni bakteri membelah menjadi dua setiap menit'. Langkah pedagogis AWAL yang paling tepat adalah...`,
+                opsi: [
+                    "A.  Langsung menuliskan rumus f(t) = P·2ᵗ di papan tulis untuk dicatat siswa",
+                    "B.  Meminta siswa membuat tabel jumlah bakteri pada menit ke-1, 2, 3, 4, dan 5, lalu mencari pola secara induktif",
+                    "C.  Memberikan kuis berhadiah bagi yang bisa jawab jumlah bakteri pada menit ke-100",
+                    "D.  Menjelaskan definisi logaritma sebagai kebalikan proses pembelahan bakteri",
+                    "E.  Meminta siswa membaca artikel biologi tentang reproduksi bakteri di perpustakaan"
+                ],
+                jawaban: "B",
+                pembahasan: "Discovery learning (Bruner): siswa yang menemukan pola sendiri akan memiliki pemahaman yang jauh lebih dalam dan tahan lama dibanding sekadar menghafal rumus. Tabel induktif 2, 4, 8, 16, 32... membuat pola ×2 menjadi nyata sebelum digeneralisasi ke bentuk 2^t."
+            },
+            {
+                no: 20,
+                kisi: "Kisi-kisi No. 20 – Analisis Kesalahan Konsep Aljabar",
+                topik: "Tab 5 · Kompetensi Pedagogik",
+                subtopik: "Analisis Kesalahan Konsep Aljabar",
+                teks: `[Efisiensi Teorema Sisa] Siswa ingin mencari sisa pembagian P(x) = x²⁰²⁵ + 2x + 1 oleh (x+1). Instruksi guru yang PALING TEPAT untuk menunjukkan efisiensi berpikir matematis adalah...`,
+                opsi: [
+                    "A.  'Gunakan pembagian bersusun panjang (porogapit) secara manual sampai mencapai sisa derajat nol'",
+                    "B.  'Gunakan skema Horner dari pangkat 2025 sampai pangkat paling rendah'",
+                    "C.  'Terapkan Teorema Sisa: substitusikan langsung nilai x = −1 ke dalam polinomial tersebut'",
+                    "D.  'Lakukan faktorisasi polinomial terlebih dahulu agar sisa terlihat jelas'",
+                    "E.  'Gunakan aturan turunan pertama untuk mencari nilai sisa pembagian'"
+                ],
+                jawaban: "C",
+                pembahasan: "Teorema Sisa menyatakan sisa P(x) ÷ (x−a) = P(a). Jadi sisa P(x) ÷ (x+1) = P(−1) = (−1)^2025 + 2(−1) + 1 = −1−2+1 = −2. Satu langkah substitusi menggantikan 2025 langkah porogapit — inilah efisiensi berpikir matematis yang harus diajarkan guru."
+            }
+        ];
+
+        let currentQ = 0;
+        let answers = new Array(20).fill(null);
+        let submitted = new Array(20).fill(false);
+        let navOpen = false;
+
+        const labels = ['A', 'B', 'C', 'D', 'E'];
+
+        function toggleNav() {
+            navOpen = !navOpen;
+            document.getElementById('nav-grid-wrap').classList.toggle('open', navOpen);
+            document.getElementById('nav-chevron').classList.toggle('open', navOpen);
+        }
+
+        function buildNavGrid() {
+            const grid = document.getElementById('soal-nav-grid');
+            grid.innerHTML = '';
+            SOAL.forEach((q, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'soal-btn';
+                btn.textContent = i + 1;
+                btn.title = `No.${i+1}: ${q.subtopik}`;
+                btn.onclick = () => jumpToQ(i);
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateNavGrid() {
+            const btns = document.querySelectorAll('.soal-btn');
+            btns.forEach((btn, i) => {
+                btn.className = 'soal-btn';
+                if (i === currentQ) btn.classList.add('current');
+                else if (submitted[i]) {
+                    btn.classList.add(answers[i] === SOAL[i].jawaban ? 'answered-correct' : 'answered-wrong');
+                } else if (answers[i]) {
+                    btn.classList.add('answered-unsub');
+                }
+            });
+        }
+
+        function jumpToQ(i) {
+            currentQ = i;
+            renderQ();
+            if (window.innerWidth < 600) {
+                navOpen = false;
+                document.getElementById('nav-grid-wrap').classList.remove('open');
+                document.getElementById('nav-chevron').classList.remove('open');
+            }
+        }
+
+        function startQuiz() {
+            document.getElementById('screen-start').style.display = 'none';
+            document.getElementById('screen-quiz').style.display = 'block';
+            buildNavGrid();
+            renderQ();
+        }
+
+        function renderQ() {
+            const q = SOAL[currentQ];
+            document.getElementById('q-num').textContent = currentQ + 1;
+            document.getElementById('progress-bar').style.width = ((currentQ + 1) / 20 * 100) + '%';
+            document.getElementById('kisi-badge').textContent = q.kisi;
+            document.getElementById('q-topic').textContent = q.topik + ' · ' + q.subtopik;
+            document.getElementById('q-text').textContent = q.teks;
+            document.getElementById('q-note').textContent = '';
+
+            // Options
+            const container = document.getElementById('options-container');
+            container.innerHTML = '';
+            q.opsi.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.onclick = () => selectOption(i);
+                btn.disabled = submitted[currentQ];
+                const letter = labels[i];
+                let cls = '';
+                if (submitted[currentQ]) {
+                    if (letter === q.jawaban) cls = 'correct';
+                    else if (answers[currentQ] === letter && letter !== q.jawaban) cls = 'wrong';
+                } else if (answers[currentQ] === letter) {
+                    cls = 'selected';
+                }
+                if (cls) btn.classList.add(cls);
+                btn.innerHTML = `<span class="option-label">${letter}</span><span>${opt.replace(/^[A-E]\.\s+/,'')}</span>`;
+                container.appendChild(btn);
+            });
+
+            // Feedback
+            const fb = document.getElementById('feedback-box');
+            if (submitted[currentQ]) {
+                const correct = answers[currentQ] === q.jawaban;
+                fb.className = 'feedback-box show ' + (correct ? 'correct-fb' : 'wrong-fb');
+                document.getElementById('fb-title').textContent = correct ? '✓ Benar!' : '✗ Salah';
+                document.getElementById('fb-text').textContent = correct ?
+                    'Jawaban kamu tepat.' :
+                    `Jawaban benar: ${q.jawaban}. Jawaban kamu: ${answers[currentQ] || '(tidak dijawab)'}`;
+                document.getElementById('fb-pembahasan').textContent = '📖 ' + q.pembahasan;
+            } else {
+                fb.className = 'feedback-box';
+            }
+
+            // Buttons
+            const isLast = currentQ === 19;
+            document.getElementById('btn-submit').disabled = !answers[currentQ] || submitted[currentQ];
+            document.getElementById('btn-next').disabled = !submitted[currentQ];
+            document.getElementById('btn-next-text').textContent = isLast ? 'Lihat Hasil' : 'Soal Berikutnya';
+            document.getElementById('btn-prev').disabled = currentQ === 0;
+            updateNavGrid();
+        }
+
+        function selectOption(i) {
+            if (submitted[currentQ]) return;
+            answers[currentQ] = labels[i];
+            document.getElementById('btn-submit').disabled = false;
+            renderQ();
+        }
+
+        function submitAnswer() {
+            submitted[currentQ] = true;
+            renderQ();
+        }
+
+        function nextQ() {
+            if (currentQ === 19) {
+                showResult();
+                return;
+            }
+            currentQ++;
+            renderQ();
+        }
+
+        function prevQ() {
+            if (currentQ === 0) return;
+            currentQ--;
+            renderQ();
+        }
+
+        function showResult() {
+            document.getElementById('screen-quiz').style.display = 'none';
+            const rs = document.getElementById('screen-result');
+            rs.style.display = 'block';
+
+            let correct = 0;
+            SOAL.forEach((q, i) => {
+                if (answers[i] === q.jawaban) correct++;
+            });
+            const score = Math.round(correct / 20 * 100);
+            const wrong = 20 - correct;
+            const pct = score + '%';
+
+            document.getElementById('stat-correct').textContent = correct;
+            document.getElementById('stat-wrong').textContent = wrong;
+            document.getElementById('stat-pct').textContent = pct;
+
+            // Animate score counter
+            let n = 0;
+            const scoreEl = document.getElementById('score-display');
+            const interval = setInterval(() => {
+                n = Math.min(n + Math.ceil(score / 40), score);
+                scoreEl.textContent = n;
+                if (n >= score) clearInterval(interval);
+            }, 30);
+
+            // Ring
+            const ring = document.getElementById('ring-fill');
+            const circumference = 2 * Math.PI * 70;
+            const offset = circumference - (score / 100) * circumference;
+            ring.style.strokeDasharray = circumference;
+            setTimeout(() => {
+                ring.style.strokeDashoffset = offset;
+            }, 100);
+
+            let color, grade, sub;
+            if (score >= 90) {
+                color = '#58d68d';
+                grade = 'Luar Biasa! 🏆';
+                sub = 'Penguasaan materi sangat tinggi.';
+            } else if (score >= 75) {
+                color = '#5dade2';
+                grade = 'Sangat Baik! 👍';
+                sub = 'Hampir semua materi sudah dikuasai dengan baik.';
+            } else if (score >= 60) {
+                color = '#f0b27a';
+                grade = 'Cukup Baik 📚';
+                sub = 'Perlu pendalaman pada beberapa topik.';
+            } else {
+                color = '#e74c3c';
+                grade = 'Perlu Belajar Lebih 💪';
+                sub = 'Masih ada banyak topik yang perlu diperkuat.';
+            }
+
+            ring.style.stroke = color;
+            document.getElementById('grade-text').textContent = grade;
+            document.getElementById('grade-text').style.color = color;
+            document.getElementById('result-sub').textContent = `${correct} dari 20 soal benar. ${sub}`;
+
+            // Review
+            const list = document.getElementById('review-list');
+            list.innerHTML = '';
+            SOAL.forEach((q, i) => {
+                const isCorrect = answers[i] === q.jawaban;
+                const item = document.createElement('div');
+                item.className = 'review-item ' + (isCorrect ? 'RI-correct' : 'RI-wrong');
+
+                const header = document.createElement('div');
+                header.className = 'review-item-header';
+                header.innerHTML = `
+      <div class="ri-status ${isCorrect?'ok':'no'}">${isCorrect?'✓':'✗'}</div>
+      <div class="ri-num">No.${i+1}</div>
+      <div class="ri-title">${q.subtopik}</div>
+      <svg class="ri-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    `;
+
+                const body = document.createElement('div');
+                body.className = 'review-item-body';
+                const yourAns = answers[i] || '(tidak dijawab)';
+                body.innerHTML = `
+      <div class="review-body-inner">
+        <div class="ri-q-text">${q.teks.length > 150 ? q.teks.substring(0,150)+'...' : q.teks}</div>
+        <div class="ri-answer-row">
+          <span class="ri-your ${isCorrect?'ok':'no'}">Jawaban kamu: ${yourAns}</span>
+          <span class="ri-correct-ans">Kunci: ${q.jawaban}</span>
+        </div>
+        <div class="ri-pembahasan">📖 ${q.pembahasan}</div>
+      </div>
+    `;
+
+                header.onclick = () => {
+                    const isOpen = body.classList.contains('open');
+                    header.classList.toggle('open', !isOpen);
+                    body.classList.toggle('open', !isOpen);
+                };
+
+                item.appendChild(header);
+                item.appendChild(body);
+                list.appendChild(item);
+            });
+        }
+
+        function restartQuiz() {
+            currentQ = 0;
+            answers = new Array(20).fill(null);
+            submitted = new Array(20).fill(false);
+            navOpen = false;
+            document.getElementById('nav-grid-wrap').classList.remove('open');
+            document.getElementById('nav-chevron').classList.remove('open');
+            document.getElementById('screen-result').style.display = 'none';
+            document.getElementById('screen-quiz').style.display = 'block';
+            buildNavGrid();
+            renderQ();
+        }
+    </script>
+</body>
+
+</html>
